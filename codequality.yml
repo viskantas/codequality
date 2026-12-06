@@ -18,5 +18,4 @@ jobs:
         with:
           fetch-depth: 0 # --base needs the base branch's history
 
-      # @latest follows each release; @v0.1.0 stays on one.
       - uses: viskantas/codequality@latest
