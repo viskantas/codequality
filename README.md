@@ -33,6 +33,11 @@ node ~/tools/codequality/codequality.mjs --base origin/main                     
 node ~/tools/codequality/codequality.mjs --base origin/main --output-format markdown  # as a PR comment
 ```
 
+To get that comment on every pull request, copy `codequality.yml` into the
+project's `.github/workflows/`. It fetches this repository, measures the
+changed files against the base branch and keeps one comment up to date. The
+job never fails on what it finds.
+
 `--help` explains each metric.
 
 ## Metrics
