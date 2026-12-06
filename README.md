@@ -12,31 +12,61 @@ rule, `function-metrics.mjs`, a port of BAML's metrics crate
 
 ## Install
 
-Needs Node 22 or later.
+Needs Node 22 or later. Add it to a project as a dev dependency:
 
 ```sh
-git clone https://github.com/viskantas/codequality ~/tools/codequality
-npm --prefix ~/tools/codequality ci
+npm i -D github:viskantas/codequality#latest
 ```
+
+and a script to `package.json`:
+
+```json
+"quality": "codequality"
+```
+
+`#latest` follows each release when you run `npm update codequality`; until
+then the lockfile keeps the version you installed. Use `#v0.1.0` to stay on a
+release.
 
 ## Use
 
 Run it from a project root (it measures `src/`, or `.` without one):
 
 ```sh
-node ~/tools/codequality/codequality.mjs                 # project summary
-node ~/tools/codequality/codequality.mjs --functions     # 10 most complex functions
-node ~/tools/codequality/codequality.mjs --files         # files with the most complex functions
-node ~/tools/codequality/codequality.mjs --functions --all --metrics nesting,cognitive src/app/qa
-node ~/tools/codequality/codequality.mjs --output-format json
-node ~/tools/codequality/codequality.mjs --base origin/main                          # what changed
-node ~/tools/codequality/codequality.mjs --base origin/main --output-format markdown  # as a PR comment
+npm run quality                                  # project summary
+npm run quality -- --functions                   # 10 most complex functions
+npm run quality -- --files                       # files with the most complex functions
+npm run quality -- --functions --all --metrics nesting,cognitive src/app/qa
+npm run quality -- --output-format json
+npm run quality -- --base origin/main            # what changed
+npm run quality -- --base origin/main --output-format markdown  # as a PR comment
 ```
 
-To get that comment on every pull request, copy `codequality.yml` into the
-project's `.github/workflows/`. It fetches this repository, measures the
-changed files against the base branch and keeps one comment up to date. The
-job never fails on what it finds.
+## On pull requests
+
+This repository is also a GitHub Action that measures the changed files
+against the base branch and keeps one comment on the pull request up to date.
+It never fails on what it finds. Copy [`codequality.yml`](codequality.yml)
+into the project's `.github/workflows/`, or add the step yourself:
+
+```yaml
+permissions:
+  contents: read
+  pull-requests: write
+steps:
+  - uses: actions/checkout@v5
+    with:
+      fetch-depth: 0
+  - uses: viskantas/codequality@latest
+```
+
+Inputs: `base` (default: the pull request's base branch), `paths`, and
+`working-directory`. The report also goes to the job summary.
+
+## Releases
+
+Each release gets a tag (`v0.1.0`) and moves the `latest` branch to it.
+`latest` is a branch, not a tag, so a release is an ordinary push.
 
 `--help` explains each metric.
 
@@ -79,7 +109,8 @@ when it moves by BAML's steps: cognitive or cyclomatic by 3, nesting or exits by
 - `eslint.config.mjs`: the report-only ESLint config
 - `function-metrics.mjs`: the ESLint rule that measures every function
 - `CLAUDE.md.snippet`: the paragraph to give agents
-- `codequality.yml`: a GitHub Actions workflow that comments on PRs
+- `action.yml`: the GitHub Action
+- `codequality.yml`: an example workflow that uses it
 
 ## Credits
 

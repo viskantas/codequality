@@ -4,6 +4,16 @@
   "private": true,
   "type": "module",
   "description": "Report-only code quality metrics per function, modelled on `baml codequality`.",
+  "bin": {
+    "codequality": "codequality.mjs"
+  },
+  "files": [
+    "codequality.mjs",
+    "function-metrics.mjs",
+    "eslint.config.mjs",
+    "CLAUDE.md.snippet",
+    "NOTICE"
+  ],
   "license": "Apache-2.0",
   "repository": "github:viskantas/codequality",
   "engines": {

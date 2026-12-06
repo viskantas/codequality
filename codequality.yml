@@ -1,7 +1,6 @@
 # Comments on each pull request with the functions it made more or less
 # complex. It only reports: the job never fails on what it finds.
-# Copy to .github/workflows/ in the project to measure. It fetches codequality
-# from GitHub; pin `ref` to a commit so the numbers change only when you choose.
+# Copy to .github/workflows/ in the project to measure.
 name: Code quality
 
 on:
@@ -19,30 +18,5 @@ jobs:
         with:
           fetch-depth: 0 # --base needs the base branch's history
 
-      - name: Fetch codequality
-        uses: actions/checkout@v5
-        with:
-          repository: viskantas/codequality
-          ref: main # better: a commit SHA
-          path: .codequality
-
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-
-      - name: Install codequality
-        run: npm --prefix .codequality ci
-
-      - name: Measure against the base branch
-        run: |
-          {
-            echo "### Code quality"
-            node .codequality/codequality.mjs --base "origin/${{ github.base_ref }}" --output-format markdown
-          } > codequality.md
-
-      # One comment per pull request, updated on each push.
-      - name: Comment on the pull request
-        uses: marocchino/sticky-pull-request-comment@v2
-        with:
-          header: codequality
-          path: codequality.md
+      # @latest follows each release; @v0.1.0 stays on one.
+      - uses: viskantas/codequality@latest
