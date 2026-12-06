@@ -1,0 +1,13 @@
+codequality
+Copyright 2026 viskantas
+
+This product includes material adapted from BAML (https://github.com/BoundaryML/baml),
+Copyright BoundaryML, licensed under the Apache License, Version 2.0:
+
+- The metric definitions in function-metrics.mjs are ported from BAML's metrics crate
+  (baml_language/crates/baml_compiler2_metrics). This is a new implementation in
+  JavaScript, changed for TypeScript as described in README.md.
+- The thresholds `--base` uses to report a change come from BAML's GitHub Action
+  (packaging/github-actions/baml-action/codequality/baml_src/compare.baml).
+- The agent instructions in CLAUDE.md.snippet are adapted from BAML's agent skill
+  (skills/baml-core/SKILL.md).

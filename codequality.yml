@@ -1,0 +1,43 @@
+# Comments on each pull request with the functions it made more or less
+# complex. It only reports: the job never fails on what it finds.
+# Copy to .github/workflows/ and set CODEQUALITY_DIR to where the tool lives.
+name: Code quality
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+env:
+  CODEQUALITY_DIR: tools/codequality
+
+jobs:
+  codequality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # --base needs the base branch's history
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Install codequality
+        run: npm --prefix "$CODEQUALITY_DIR" ci
+
+      - name: Measure against the base branch
+        run: |
+          {
+            echo "### Code quality"
+            node "$CODEQUALITY_DIR/codequality.mjs" --base "origin/${{ github.base_ref }}" --output-format markdown
+          } > codequality.md
+
+      # One comment per pull request, updated on each push.
+      - name: Comment on the pull request
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: codequality
+          path: codequality.md

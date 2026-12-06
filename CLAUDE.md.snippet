@@ -1,0 +1,3 @@
+## Code quality
+
+**Check code quality as you go, not just at the end.** Run `npm run quality -- --functions` each time you finish a function or a piece of a feature, and look for anything that stands out: a function far more complex, more nested, or longer than the rest. Simplify those while the code is fresh, keeping the tests passing. Before you finish, run `npm run quality -- --base main` to see which functions your change made more complex. Don't hill-climb the numbers: the metrics point at code worth a second look, and they aren't a score to lower. Splitting a function or moving logic around just to shrink a metric makes the code worse. `npm run quality -- --help` explains each metric.

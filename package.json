@@ -1,0 +1,17 @@
+{
+  "name": "codequality",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Report-only code quality metrics per function, modelled on `baml codequality`.",
+  "license": "Apache-2.0",
+  "repository": "github:viskantas/codequality",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "eslint": "^9.39.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.46.0"
+  }
+}
